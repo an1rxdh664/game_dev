@@ -345,6 +345,7 @@ const embyMonster = new Sprite({
     animate: true
 })
 
+
 function animateBattle(){
     window.requestAnimationFrame(animateBattle);
     battleBackground.draw();
@@ -353,6 +354,19 @@ function animateBattle(){
 }
 
 animateBattle();
+
+document.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+        embyMonster.attack({
+            attack: {
+                name: 'Tackle',
+                damage: 10,
+                type: 'Normal'
+            },
+            recipient: dragonMonster
+        })
+    });
+})
 
 lastKey = '';
 window.addEventListener('keydown', (event) => {
