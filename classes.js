@@ -31,9 +31,12 @@ class Sprite{
 
         this.animate = animate;
         this.sprites = sprites;
+        this.opacity = 1;
     }
 
     draw() {
+        context.save();
+        context.globalAlpha = this.opacity; 
         context.drawImage(this.image,
             this.frames.val * this.width,
             0,
@@ -46,6 +49,7 @@ class Sprite{
             this.image.width / this.frames.max,
             this.image.height
         );
+        context.restore();
 
         if(!this.animate) return; // Do nothing when the player is not moving
 
@@ -55,5 +59,30 @@ class Sprite{
             if(this.frames.val < this.frames.max - 1) this.frames.val++;
             else this.frames.val = 0;
         }
+    }
+    attack({attack, recipient}) {
+        const timeLine = gsap.timeline(); // A method of the gsap library to add animations one after the another
+        timeLine.to(this.position, {
+            x: this.position.x - 20
+        }).to(this.position, {
+            x: this.position.x + 40,
+            duration: 0.1, // sets the speed for the motion, a elastic effect.
+            onComplete() {
+                gsap.to(recipient.position, {
+                    x: recipient.position.x + 10,
+                    yoyo: true,
+                    repeat: 5,
+                    duration: 0.08,
+                })
+                gsap.to(recipient, {
+                    opacity: 0,
+                    yoyo: true,
+                    repeat: 5,
+                    duration: 0.08
+                })
+            }
+        }).to(this.position, {
+            x: this.position.x
+        })
     }
 }
